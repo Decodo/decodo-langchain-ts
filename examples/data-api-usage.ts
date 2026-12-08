@@ -18,7 +18,10 @@ async function main() {
     query: 'langchain typescript',
     geo: 'United States',
   });
-  console.log(searchResults.organic?.slice(0, 3));
+  const { search_results: renamedList, organic } = searchResults as DecodoSearchResult & {
+    search_results?: DecodoSearchResult['organic'];
+  };
+  console.log((renamedList ?? organic)?.slice(0, 3));
 
   console.log('Map:');
   const mapResults: MapSiteResponse = await mapTool.invoke({ url: 'https://help.decodo.com', limit: 10 });
